@@ -163,7 +163,7 @@ export default function AboutUs() {
             </PillButton>
           </div>
           <p className="text-story mt-8">
-            {ADDRESS.street}, {ADDRESS.locality} ·{" "}
+            {ADDRESS.street}, {ADDRESS.localityLine} ·{" "}
             <a
               href={PHONE.href}
               className="whitespace-nowrap text-aegean underline-offset-4 hover:underline"

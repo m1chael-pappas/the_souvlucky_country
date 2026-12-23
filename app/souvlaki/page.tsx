@@ -224,7 +224,7 @@ export default function SouvlakiPage() {
                 <h3 className="text-xl font-bold text-aegean mb-4">Location & Hours</h3>
                 <address className="text-story not-italic">
                   {ADDRESS.street}<br />
-                  {ADDRESS.locality}
+                  {ADDRESS.localityLine}
                 </address>
                 <dl className="text-story mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
                   {OPENING_HOURS.map(({ day, sessions }) => (

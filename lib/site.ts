@@ -31,13 +31,13 @@ const SUBURB = "Parramatta";
 const STATE = "NSW";
 const POSTCODE = "2150";
 
-/** The restaurant's street address. `locality` is the second line of a printed address. */
+/** The restaurant's street address. `localityLine` is the second line of a printed address, and `suburb` is the schema.org locality. */
 export const ADDRESS = {
   street: "316 Church St",
   suburb: SUBURB,
   state: STATE,
   postcode: POSTCODE,
-  locality: `${SUBURB} ${STATE} ${POSTCODE}`,
+  localityLine: `${SUBURB} ${STATE} ${POSTCODE}`,
 } as const;
 
 /** `ADDRESS` as a schema.org `PostalAddress`. */

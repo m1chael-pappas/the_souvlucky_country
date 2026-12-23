@@ -67,7 +67,7 @@ const Footer = () => {
             <div className="space-y-1">
               <p className="font-light text-lg">The Souvlucky Country,</p>
               <p className="font-light text-lg">{ADDRESS.street}</p>
-              <p className="font-light text-lg">{ADDRESS.locality}</p>
+              <p className="font-light text-lg">{ADDRESS.localityLine}</p>
             </div>
 
             <dl className="mx-auto grid w-fit grid-cols-[auto_auto] gap-x-6 gap-y-2 text-left text-lg lg:mx-0">
@@ -158,7 +158,7 @@ const Footer = () => {
                 allowFullScreen={false}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title={`Interactive map showing SouvLucky Country restaurant location at ${ADDRESS.street}, ${ADDRESS.locality}`}
+                title={`Interactive map showing SouvLucky Country restaurant location at ${ADDRESS.street}, ${ADDRESS.localityLine}`}
               />
             )}
           </div>
