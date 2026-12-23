@@ -1,7 +1,7 @@
 "use client";
-import React, { useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import Link from 'next/link';
-import { PHONE } from '@/lib/site';
+import { formatSessions, OPENING_HOURS, PHONE } from '@/lib/site';
 
 import {
   MapPin,
@@ -70,14 +70,14 @@ const Footer = () => {
               <p className="font-light text-lg">Parramatta NSW 2150</p>
             </div>
 
-            <div className="space-y-1">
-              <p className="font-light text-lg">
-                Monday - Friday 12:00PM - 10:00PM
-              </p>
-              <p className="font-light text-lg">
-                Saturday - Sunday 12:00PM - 11:00PM
-              </p>
-            </div>
+            <dl className="mx-auto grid w-fit grid-cols-[auto_auto] gap-x-6 gap-y-2 text-left text-lg lg:mx-0">
+              {OPENING_HOURS.map(({ day, sessions }) => (
+                <Fragment key={day}>
+                  <dt className="font-medium">{day}</dt>
+                  <dd className="font-light">{formatSessions(sessions)}</dd>
+                </Fragment>
+              ))}
+            </dl>
 
             <div className="space-y-1">
               <p className="font-light text-lg">

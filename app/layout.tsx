@@ -7,7 +7,8 @@ import { Inter } from 'next/font/google';
 import ImagePreloader from '@/components/ImagePreloader';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
-import { SITE_URL } from '@/lib/site';
+import HolidayHoursModal from '@/components/ui/HolidayHoursModal';
+import { HOLIDAY_HOURS, OPENING_HOURS, SITE_URL, upcomingHolidayDates, weekdayOf } from '@/lib/site';
 import {
   ColorSchemeScript,
   mantineHtmlProps,
@@ -128,22 +129,27 @@ const structuredData = {
   priceRange: "$$",
   paymentAccepted: ["Cash", "Credit Card", "Debit Card"],
   currenciesAccepted: "AUD",
-  openingHours: ["Mo-Su 12:00-22:00"],
   openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "12:00",
-      closes: "22:00",
-    },
+    ...OPENING_HOURS.flatMap(({ day, sessions }) =>
+      sessions.map(({ opens, closes }) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: day,
+        opens,
+        closes,
+      })),
+    ),
+    ...HOLIDAY_HOURS.dates.flatMap(({ date, sessions }) =>
+      (sessions.length ? sessions : [{ opens: "00:00", closes: "00:00" }]).map(
+        ({ opens, closes }) => ({
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: weekdayOf(date),
+          opens,
+          closes,
+          validFrom: date,
+          validThrough: date,
+        }),
+      ),
+    ),
   ],
   acceptsReservations: true,
   hasMenu: `${SITE_URL}/menu`,
@@ -282,6 +288,7 @@ export default function RootLayout({
             {children} <Analytics /> <SpeedInsights />
           </main>
           <Footer />
+          {upcomingHolidayDates().length > 0 && <HolidayHoursModal />}
         </MantineProvider>
       </body>
     </html>

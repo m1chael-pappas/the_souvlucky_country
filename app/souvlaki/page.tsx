@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { Container } from '@mantine/core';
 import { ArrowLeft } from 'lucide-react';
 import PillButton from '@/components/ui/PillButton';
 import menuData from '@/data/menu.json';
-import { PHONE, SITE_URL } from '@/lib/site';
+import { formatSessions, OPENING_HOURS, PHONE, SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Best Souvlaki in Sydney - The Souvlucky Country Parramatta',
@@ -223,9 +224,16 @@ export default function SouvlakiPage() {
                 <h3 className="text-xl font-bold text-aegean mb-4">Location & Hours</h3>
                 <address className="text-story not-italic">
                   316 Church St<br />
-                  Parramatta, NSW 2150<br />
-                  <strong>Open Daily:</strong> 12:00 PM - 10:00 PM
+                  Parramatta, NSW 2150
                 </address>
+                <dl className="text-story mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+                  {OPENING_HOURS.map(({ day, sessions }) => (
+                    <Fragment key={day}>
+                      <dt className="font-bold">{day}</dt>
+                      <dd>{formatSessions(sessions)}</dd>
+                    </Fragment>
+                  ))}
+                </dl>
               </div>
               <div>
                 <h3 className="text-xl font-bold text-aegean mb-4">Contact</h3>
