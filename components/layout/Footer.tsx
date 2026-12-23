@@ -1,7 +1,7 @@
 "use client";
 import React, { Fragment, useState } from 'react';
 import Link from 'next/link';
-import { formatSessions, OPENING_HOURS, PHONE } from '@/lib/site';
+import { ADDRESS, EMAIL, formatSessions, OPENING_HOURS, PHONE } from '@/lib/site';
 
 import {
   MapPin,
@@ -66,8 +66,8 @@ const Footer = () => {
           <div className="text-white text-center lg:text-left space-y-8 lg:w-1/3">
             <div className="space-y-1">
               <p className="font-light text-lg">The Souvlucky Country,</p>
-              <p className="font-light text-lg">316 Church St</p>
-              <p className="font-light text-lg">Parramatta NSW 2150</p>
+              <p className="font-light text-lg">{ADDRESS.street}</p>
+              <p className="font-light text-lg">{ADDRESS.localityLine}</p>
             </div>
 
             <dl className="mx-auto grid w-fit grid-cols-[auto_auto] gap-x-6 gap-y-2 text-left text-lg lg:mx-0">
@@ -86,7 +86,7 @@ const Footer = () => {
                   {PHONE.display}
                 </a>
               </p>
-              <p className="font-light text-lg">Email: souvlucky62@gmail.com</p>
+              <p className="font-light text-lg">Email: {EMAIL}</p>
             </div>
 
             {/* Social Media Icons */}
@@ -158,7 +158,7 @@ const Footer = () => {
                 allowFullScreen={false}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Interactive map showing SouvLucky Country restaurant location at 316 Church St, Parramatta NSW 2150"
+                title={`Interactive map showing SouvLucky Country restaurant location at ${ADDRESS.street}, ${ADDRESS.localityLine}`}
               />
             )}
           </div>

@@ -8,7 +8,16 @@ import ImagePreloader from '@/components/ImagePreloader';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import HolidayHoursModal from '@/components/ui/HolidayHoursModal';
-import { HOLIDAY_HOURS, OPENING_HOURS, SITE_URL, upcomingHolidayDates, weekdayOf } from '@/lib/site';
+import {
+  EMAIL,
+  HOLIDAY_HOURS,
+  OPENING_HOURS,
+  PHONE,
+  POSTAL_ADDRESS,
+  SITE_URL,
+  upcomingHolidayDates,
+  weekdayOf,
+} from '@/lib/site';
 import {
   ColorSchemeScript,
   mantineHtmlProps,
@@ -109,22 +118,15 @@ const structuredData = {
     `${SITE_URL}/about_01.png`,
   ],
   logo: `${SITE_URL}/Logo1.png`,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "316 Church St",
-    addressLocality: "Parramatta",
-    addressRegion: "NSW",
-    postalCode: "2150",
-    addressCountry: "AU",
-  },
+  address: POSTAL_ADDRESS,
   geo: {
     "@type": "GeoCoordinates",
     latitude: -33.811808045110325,
     longitude: 151.004254975028,
   },
-  telephone: "0298914174",
+  telephone: PHONE.e164,
   url: SITE_URL,
-  email: "souvlucky62@gmail.com",
+  email: EMAIL,
   servesCuisine: ["Greek", "Mediterranean", "European"],
   priceRange: "$$",
   paymentAccepted: ["Cash", "Credit Card", "Debit Card"],

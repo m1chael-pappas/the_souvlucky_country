@@ -15,10 +15,39 @@ export function absoluteUrl(path = "/"): string {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-/** The restaurant's phone number, as printed and as a `tel:` link target. */
+const DISPLAY = "(02) 9891 4174";
+const E164 = `+61${DISPLAY.replace(/\D/g, "").slice(1)}`;
+
+/** The restaurant's phone number, as printed, in E.164, and as a `tel:` link target. */
 export const PHONE = {
-  display: "(02) 9891 4174",
-  href: "tel:+61298914174",
+  display: DISPLAY,
+  e164: E164,
+  href: `tel:${E164}`,
+} as const;
+
+export const EMAIL = "souvlucky62@gmail.com";
+
+const SUBURB = "Parramatta";
+const STATE = "NSW";
+const POSTCODE = "2150";
+
+/** The restaurant's street address. `localityLine` is the second line of a printed address, and `suburb` is the schema.org locality. */
+export const ADDRESS = {
+  street: "316 Church St",
+  suburb: SUBURB,
+  state: STATE,
+  postcode: POSTCODE,
+  localityLine: `${SUBURB} ${STATE} ${POSTCODE}`,
+} as const;
+
+/** `ADDRESS` as a schema.org `PostalAddress`. */
+export const POSTAL_ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: ADDRESS.street,
+  addressLocality: ADDRESS.suburb,
+  addressRegion: ADDRESS.state,
+  postalCode: ADDRESS.postcode,
+  addressCountry: "AU",
 } as const;
 
 export type Weekday =
