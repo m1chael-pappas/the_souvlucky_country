@@ -226,7 +226,7 @@ export default function SouvlakiPage() {
                   316 Church St<br />
                   Parramatta, NSW 2150
                 </address>
-                <dl className="text-story mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+                <dl className="text-story mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
                   {OPENING_HOURS.map(({ day, sessions }) => (
                     <Fragment key={day}>
                       <dt className="font-bold">{day}</dt>

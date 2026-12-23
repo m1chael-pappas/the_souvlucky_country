@@ -8,7 +8,7 @@ import ImagePreloader from '@/components/ImagePreloader';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import HolidayHoursModal from '@/components/ui/HolidayHoursModal';
-import { OPENING_HOURS, SITE_URL, upcomingHolidayDates, weekdayOf } from '@/lib/site';
+import { HOLIDAY_HOURS, OPENING_HOURS, SITE_URL, upcomingHolidayDates, weekdayOf } from '@/lib/site';
 import {
   ColorSchemeScript,
   mantineHtmlProps,
@@ -138,7 +138,7 @@ const structuredData = {
         closes,
       })),
     ),
-    ...upcomingHolidayDates().flatMap(({ date, sessions }) =>
+    ...HOLIDAY_HOURS.dates.flatMap(({ date, sessions }) =>
       (sessions.length ? sessions : [{ opens: "00:00", closes: "00:00" }]).map(
         ({ opens, closes }) => ({
           "@type": "OpeningHoursSpecification",

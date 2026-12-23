@@ -67,7 +67,17 @@ export const HOLIDAY_HOURS = {
 
 /** Today's date in Sydney as `YYYY-MM-DD`. */
 function sydneyToday(now: Date): string {
-  return now.toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" });
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-AU", {
+      timeZone: "Australia/Sydney",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    })
+      .formatToParts(now)
+      .map(({ type, value }) => [type, value]),
+  );
+  return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
 /** The `HOLIDAY_HOURS` dates that fall on or after today in Sydney. */
@@ -85,8 +95,9 @@ export function formatTime(time: string): string {
 }
 
 /**
- * `"11:30am - 3pm, 5pm - 9:30pm"`, or `"Closed"` for no sessions. Text
- * wraps only after a comma.
+ * `"11:30am - 3pm, 5pm - 9:30pm"`, or `"Closed"` for no sessions. Each
+ * range joins its times with U+00A0 and U+2060, so text wraps only after
+ * a comma.
  */
 export function formatSessions(sessions: readonly Session[]): string {
   if (sessions.length === 0) return "Closed";

@@ -70,7 +70,7 @@ const Footer = () => {
               <p className="font-light text-lg">Parramatta NSW 2150</p>
             </div>
 
-            <dl className="mx-auto grid w-fit grid-cols-[auto_auto] gap-x-6 gap-y-1 text-left text-lg lg:mx-0">
+            <dl className="mx-auto grid w-fit grid-cols-[auto_auto] gap-x-6 gap-y-2 text-left text-lg lg:mx-0">
               {OPENING_HOURS.map(({ day, sessions }) => (
                 <Fragment key={day}>
                   <dt className="font-medium">{day}</dt>

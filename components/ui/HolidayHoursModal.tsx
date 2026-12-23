@@ -67,7 +67,7 @@ export default function HolidayHoursModal() {
           <X className="h-5 w-5" aria-hidden />
         </button>
 
-        <Modal.Title fz="1.875rem" lh={1.2} className="text-aegean px-10 text-balance">
+        <Modal.Title fz="1.875rem" lh={1.2} className="text-aegean px-8 text-balance">
           {HOLIDAY_HOURS.title}
         </Modal.Title>
 
