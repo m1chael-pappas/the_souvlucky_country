@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 import { Container } from '@mantine/core';
 import AboutUsHero from '@/components/AboutUsHero';
-import { PHONE } from '@/lib/site';
+import { ADDRESS, PHONE } from '@/lib/site';
 
 // Enable static generation for better performance
 export const revalidate = 3600;
@@ -163,7 +163,7 @@ export default function AboutUs() {
             </PillButton>
           </div>
           <p className="text-story mt-8">
-            316 Church St, Parramatta NSW 2150 ·{" "}
+            {ADDRESS.street}, {ADDRESS.locality} ·{" "}
             <a
               href={PHONE.href}
               className="whitespace-nowrap text-aegean underline-offset-4 hover:underline"

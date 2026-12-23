@@ -15,10 +15,28 @@ export function absoluteUrl(path = "/"): string {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-/** The restaurant's phone number, as printed and as a `tel:` link target. */
+const E164 = "+61298914174";
+
+/** The restaurant's phone number, as printed, in E.164, and as a `tel:` link target. */
 export const PHONE = {
   display: "(02) 9891 4174",
-  href: "tel:+61298914174",
+  e164: E164,
+  href: `tel:${E164}`,
+} as const;
+
+export const EMAIL = "souvlucky62@gmail.com";
+
+const SUBURB = "Parramatta";
+const STATE = "NSW";
+const POSTCODE = "2150";
+
+/** The restaurant's street address. `locality` is the second line of a printed address. */
+export const ADDRESS = {
+  street: "316 Church St",
+  suburb: SUBURB,
+  state: STATE,
+  postcode: POSTCODE,
+  locality: `${SUBURB} ${STATE} ${POSTCODE}`,
 } as const;
 
 export type Weekday =
