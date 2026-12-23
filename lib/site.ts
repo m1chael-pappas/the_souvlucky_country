@@ -15,11 +15,13 @@ export function absoluteUrl(path = "/"): string {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-const E164 = "+61298914174";
+const AREA_CODE = "2";
+const LOCAL_NUMBER = "98914174";
+const E164 = `+61${AREA_CODE}${LOCAL_NUMBER}`;
 
 /** The restaurant's phone number, as printed, in E.164, and as a `tel:` link target. */
 export const PHONE = {
-  display: "(02) 9891 4174",
+  display: `(0${AREA_CODE}) ${LOCAL_NUMBER.slice(0, 4)} ${LOCAL_NUMBER.slice(4)}`,
   e164: E164,
   href: `tel:${E164}`,
 } as const;
