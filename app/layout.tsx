@@ -8,7 +8,7 @@ import ImagePreloader from '@/components/ImagePreloader';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import HolidayHoursModal from '@/components/ui/HolidayHoursModal';
-import { HOLIDAY_HOURS, OPENING_HOURS, SITE_URL } from '@/lib/site';
+import { OPENING_HOURS, SITE_URL, upcomingHolidayDates, weekdayOf } from '@/lib/site';
 import {
   ColorSchemeScript,
   mantineHtmlProps,
@@ -130,18 +130,19 @@ const structuredData = {
   paymentAccepted: ["Cash", "Credit Card", "Debit Card"],
   currenciesAccepted: "AUD",
   openingHoursSpecification: [
-    ...OPENING_HOURS.flatMap(({ days, sessions }) =>
+    ...OPENING_HOURS.flatMap(({ day, sessions }) =>
       sessions.map(({ opens, closes }) => ({
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: days,
+        dayOfWeek: day,
         opens,
         closes,
       })),
     ),
-    ...HOLIDAY_HOURS.dates.flatMap(({ date, sessions }) =>
+    ...upcomingHolidayDates().flatMap(({ date, sessions }) =>
       (sessions.length ? sessions : [{ opens: "00:00", closes: "00:00" }]).map(
         ({ opens, closes }) => ({
           "@type": "OpeningHoursSpecification",
+          dayOfWeek: weekdayOf(date),
           opens,
           closes,
           validFrom: date,
@@ -287,7 +288,7 @@ export default function RootLayout({
             {children} <Analytics /> <SpeedInsights />
           </main>
           <Footer />
-          <HolidayHoursModal />
+          {upcomingHolidayDates().length > 0 && <HolidayHoursModal />}
         </MantineProvider>
       </body>
     </html>

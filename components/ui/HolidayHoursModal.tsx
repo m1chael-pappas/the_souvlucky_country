@@ -4,7 +4,13 @@ import { useEffect, useState } from "react";
 import { FocusTrap, Modal } from "@mantine/core";
 import { X } from "lucide-react";
 import PillButton from "@/components/ui/PillButton";
-import { formatDate, formatSessions, HOLIDAY_HOURS, PHONE } from "@/lib/site";
+import {
+  formatDate,
+  formatSessions,
+  HOLIDAY_HOURS,
+  PHONE,
+  upcomingHolidayDates,
+} from "@/lib/site";
 
 const DISMISSED_KEY = `holiday-hours-dismissed:${HOLIDAY_HOURS.id}`;
 
@@ -18,15 +24,17 @@ function sessionStore(): Storage | null {
 }
 
 /**
- * Shows `HOLIDAY_HOURS` once per browser session, until `showUntil`.
- * Renders nothing on the server and on first client render.
+ * Shows the `HOLIDAY_HOURS` dates from today on, once per tab session.
+ * Stays closed when no date is left, and on the server.
  */
 export default function HolidayHoursModal() {
+  const [dates, setDates] = useState<ReturnType<typeof upcomingHolidayDates>>([]);
   const [opened, setOpened] = useState(false);
 
   useEffect(() => {
-    const dismissed = sessionStore()?.getItem(DISMISSED_KEY) != null;
-    if (Date.now() < Date.parse(HOLIDAY_HOURS.showUntil) && !dismissed) {
+    const upcoming = upcomingHolidayDates();
+    if (upcoming.length > 0 && sessionStore()?.getItem(DISMISSED_KEY) == null) {
+      setDates(upcoming);
       setOpened(true);
     }
   }, []);
@@ -45,7 +53,7 @@ export default function HolidayHoursModal() {
       padding={0}
       size={480}
       withCloseButton={false}
-      overlayProps={{ color: "#03233c", backgroundOpacity: 0.6, blur: 2 }}
+      overlayProps={{ color: "var(--color-midnight)", backgroundOpacity: 0.6, blur: 2 }}
       transitionProps={{ transition: "fade", duration: 200 }}
     >
       <div className="relative p-8 text-center">
@@ -54,17 +62,17 @@ export default function HolidayHoursModal() {
           type="button"
           onClick={close}
           aria-label="Close"
-          className="absolute right-5 top-8 rounded-full p-2 text-story transition-colors hover:bg-sky-wash hover:text-aegean"
+          className="absolute right-4 top-7 rounded-full p-3 text-story transition-colors hover:bg-sky-wash hover:text-aegean"
         >
           <X className="h-5 w-5" aria-hidden />
         </button>
 
-        <Modal.Title fz={32} lh={1.2} className="text-aegean px-6 text-balance">
+        <Modal.Title fz="1.875rem" lh={1.2} className="text-aegean px-10 text-balance">
           {HOLIDAY_HOURS.title}
         </Modal.Title>
 
         <dl className="mt-6 divide-y divide-sky-wash text-left">
-          {HOLIDAY_HOURS.dates.map(({ date, sessions }) => (
+          {dates.map(({ date, sessions }) => (
             <div key={date} className="flex items-baseline justify-between gap-4 py-3">
               <dt className="font-medium text-ink">{formatDate(date)}</dt>
               <dd className="text-story whitespace-nowrap">{formatSessions(sessions)}</dd>
@@ -72,13 +80,11 @@ export default function HolidayHoursModal() {
           ))}
         </dl>
 
-        <p className="mt-4 text-sm text-story">
-          Regular hours return {formatDate(HOLIDAY_HOURS.showUntil.slice(0, 10))}.
-        </p>
+        <p className="mt-4 text-sm text-story">All other days keep our regular hours.</p>
 
         <div className="mt-6">
           <PillButton href={PHONE.href} onNavigate={close}>
-            Call to book
+            Call to Book
           </PillButton>
         </div>
       </div>

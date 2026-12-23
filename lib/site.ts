@@ -33,39 +33,26 @@ export type Weekday =
 /** An opening session in 24-hour `HH:MM`, Sydney local time. */
 export type Session = { opens: string; closes: string };
 
-/** Regular weekly hours. Each day appears in exactly one group. */
-export const OPENING_HOURS: readonly {
-  days: readonly Weekday[];
-  sessions: readonly Session[];
-}[] = [
-  {
-    days: ["Monday", "Wednesday", "Thursday"],
-    sessions: [
-      { opens: "11:30", closes: "15:00" },
-      { opens: "17:00", closes: "21:30" },
-    ],
-  },
-  { days: ["Tuesday"], sessions: [{ opens: "17:00", closes: "21:30" }] },
-  {
-    days: ["Friday"],
-    sessions: [
-      { opens: "11:30", closes: "15:00" },
-      { opens: "17:00", closes: "22:30" },
-    ],
-  },
-  { days: ["Saturday"], sessions: [{ opens: "11:30", closes: "22:30" }] },
-  { days: ["Sunday"], sessions: [{ opens: "11:30", closes: "21:30" }] },
+const LUNCH = { opens: "11:30", closes: "15:00" } as const;
+
+/** Regular weekly hours, one entry per day, Monday first. */
+export const OPENING_HOURS: readonly { day: Weekday; sessions: readonly Session[] }[] = [
+  { day: "Monday", sessions: [LUNCH, { opens: "17:00", closes: "21:30" }] },
+  { day: "Tuesday", sessions: [{ opens: "17:00", closes: "21:30" }] },
+  { day: "Wednesday", sessions: [LUNCH, { opens: "17:00", closes: "21:30" }] },
+  { day: "Thursday", sessions: [LUNCH, { opens: "17:00", closes: "21:30" }] },
+  { day: "Friday", sessions: [LUNCH, { opens: "17:00", closes: "22:30" }] },
+  { day: "Saturday", sessions: [{ opens: "11:30", closes: "22:30" }] },
+  { day: "Sunday", sessions: [{ opens: "11:30", closes: "21:30" }] },
 ];
 
 /**
- * Holiday hours that override `OPENING_HOURS` on the listed `YYYY-MM-DD`
- * dates. An empty `sessions` list means closed. The notice shows until
- * `showUntil`.
+ * Hours that override `OPENING_HOURS` on the listed `YYYY-MM-DD` dates.
+ * An empty `sessions` list means closed.
  */
 export const HOLIDAY_HOURS = {
   id: "christmas-2026",
   title: "Christmas & New Year hours",
-  showUntil: "2027-01-02T00:00:00+11:00",
   dates: [
     { date: "2026-12-25", sessions: [] },
     { date: "2026-12-26", sessions: [{ opens: "17:00", closes: "22:00" }] },
@@ -75,9 +62,19 @@ export const HOLIDAY_HOURS = {
 } as const satisfies {
   id: string;
   title: string;
-  showUntil: string;
   dates: readonly { date: string; sessions: readonly Session[] }[];
 };
+
+/** Today's date in Sydney as `YYYY-MM-DD`. */
+function sydneyToday(now: Date): string {
+  return now.toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" });
+}
+
+/** The `HOLIDAY_HOURS` dates that fall on or after today in Sydney. */
+export function upcomingHolidayDates(now = new Date()) {
+  const today = sydneyToday(now);
+  return HOLIDAY_HOURS.dates.filter(({ date }) => date >= today);
+}
 
 /** `"17:00"` → `"5pm"`, `"11:30"` → `"11:30am"`. */
 export function formatTime(time: string): string {
@@ -87,32 +84,36 @@ export function formatTime(time: string): string {
   return minutes ? `${hour}:${String(minutes).padStart(2, "0")}${suffix}` : `${hour}${suffix}`;
 }
 
-/** `"11:30am - 3pm, 5pm - 9:30pm"`, or `"Closed"` for no sessions. */
+/**
+ * `"11:30am - 3pm, 5pm - 9:30pm"`, or `"Closed"` for no sessions. Text
+ * wraps only after a comma.
+ */
 export function formatSessions(sessions: readonly Session[]): string {
   if (sessions.length === 0) return "Closed";
   return sessions
-    .map(({ opens, closes }) => `${formatTime(opens)} - ${formatTime(closes)}`)
+    .map(({ opens, closes }) => `${formatTime(opens)}\u00a0-\u2060\u00a0${formatTime(closes)}`)
     .join(", ");
-}
-
-/** `["Monday", "Wednesday", "Thursday"]` → `"Monday, Wednesday & Thursday"`. */
-export function formatDays(days: readonly Weekday[]): string {
-  return days.length > 1
-    ? `${days.slice(0, -1).join(", ")} & ${days[days.length - 1]}`
-    : days[0];
 }
 
 /** `"2026-12-25"` → `"Friday 25 December"`. */
 export function formatDate(date: string): string {
-  return new Date(`${date}T12:00:00+11:00`).toLocaleDateString("en-AU", {
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-AU", {
     weekday: "long",
     day: "numeric",
     month: "long",
-    timeZone: "Australia/Sydney",
+    timeZone: "UTC",
   });
 }
 
-/** The sessions of the group that holds `day`. */
+/** The weekday of a `YYYY-MM-DD` date. */
+export function weekdayOf(date: string): Weekday {
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-AU", {
+    weekday: "long",
+    timeZone: "UTC",
+  }) as Weekday;
+}
+
+/** The regular sessions on `day`. */
 export function sessionsOn(day: Weekday): readonly Session[] {
-  return OPENING_HOURS.find(({ days }) => days.includes(day))?.sessions ?? [];
+  return OPENING_HOURS.find((entry) => entry.day === day)?.sessions ?? [];
 }
