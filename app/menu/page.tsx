@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import MenuClient from '@/components/menu/MenuClient';
 import menuData from '@/data/menu.json';
-import { SITE_URL } from '@/lib/site';
+import { PHONE, POSTAL_ADDRESS, SITE_URL } from '@/lib/site';
 
 // Generate dynamic menu descriptions for SEO
 function generateMenuDescription() {
@@ -43,13 +43,8 @@ function generateMenuStructuredData() {
     "@type": "Restaurant",
     "name": "The Souvlucky Country",
     "description": "Authentic Greek restaurant in Parramatta, NSW serving traditional Mediterranean cuisine",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Parramatta",
-      "addressLocality": "Parramatta",
-      "addressRegion": "NSW",
-      "addressCountry": "AU"
-    },
+    "address": POSTAL_ADDRESS,
+    "telephone": PHONE.e164,
     "servesCuisine": ["Greek", "Mediterranean"],
     "hasMenu": {
       "@type": "Menu",

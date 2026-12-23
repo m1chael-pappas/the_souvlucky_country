@@ -132,7 +132,7 @@ export const blogPosts = {
       <p>We keep gluten free pita bread, so the pita dishes can be adapted. Our chicken and lamb are halal-sourced through our butcher, though pork is on the menu and cooked in the same kitchen, so we do not describe ourselves as a halal venue. If any of that matters to your table, tell us when you book and we will give you a straight answer rather than a hopeful one.</p>
 
       <h2>Come and test it</h2>
-      <p>${ADDRESS.street}, Parramatta. Our opening hours are at the bottom of this page. Call ${PHONE.display} to book a table.</p>
+      <p>${ADDRESS.street}, ${ADDRESS.suburb}. Our opening hours are at the bottom of this page. Call ${PHONE.display} to book a table.</p>
 `
   },
   'greek-food-for-groups-what-to-order': {
@@ -180,7 +180,7 @@ export const blogPosts = {
       <p>Tell us at booking, not on the night. Vegetarians are well covered — there is a Vegetarian Plate, a mushroom moussaka, vegetarian pitas, all five dips and the salads. We keep gluten free pita. Our chicken and lamb are halal-sourced through our butcher, though we serve pork in the same kitchen, so we will not call ourselves a halal venue. Ask us and we will tell you exactly what we are doing.</p>
 
       <h2>Booking</h2>
-      <p>${ADDRESS.street}, Parramatta. Our opening hours are at the bottom of this page. For anything above six people, call ${PHONE.display} to book.</p>
+      <p>${ADDRESS.street}, ${ADDRESS.suburb}. Our opening hours are at the bottom of this page. For anything above six people, call ${PHONE.display} to book.</p>
 `
   },
   'birthday-dinner-parramatta-greek': {
@@ -219,7 +219,7 @@ export const blogPosts = {
       </ul>
 
       <h2>Book the table</h2>
-      <p>${ADDRESS.street}, Parramatta. Our opening hours are at the bottom of this page. For a birthday group, call ${PHONE.display} so we can put you somewhere you can all hear each other.</p>
+      <p>${ADDRESS.street}, ${ADDRESS.suburb}. Our opening hours are at the bottom of this page. For a birthday group, call ${PHONE.display} so we can put you somewhere you can all hear each other.</p>
 `
   },
   'christmas-party-venue-parramatta': {
@@ -266,7 +266,7 @@ export const blogPosts = {
       </ul>
 
       <h2>Book it now, not in November</h2>
-      <p>We are at ${ADDRESS.street}, Parramatta. Our opening hours are at the bottom of this page.</p>
+      <p>We are at ${ADDRESS.street}, ${ADDRESS.suburb}. Our opening hours are at the bottom of this page.</p>
       <p>Call us on ${PHONE.display} to book. Large tables need a conversation, and we would rather work out what your group actually needs than have you guess from a menu.</p>
 `
   },
@@ -294,7 +294,7 @@ export const blogPosts = {
 
       <h2>Book early, Sunday fills up</h2>
       <p>Father's Day is one of the busiest Sundays of the year in Parramatta, and we are a small family restaurant, not a function centre. The tables that suit a big family group are the first to go.</p>
-      <p>We are at ${ADDRESS.street}, Parramatta, open Sunday ${formatSessions(sessionsOn("Sunday"))}. Call us on ${PHONE.display} to book, and tell us if you are bringing a larger group so we can put you somewhere you can all hear each other.</p>
+      <p>We are at ${ADDRESS.street}, ${ADDRESS.suburb}, open Sunday ${formatSessions(sessionsOn("Sunday"))}. Call us on ${PHONE.display} to book, and tell us if you are bringing a larger group so we can put you somewhere you can all hear each other.</p>
 `
   },
   'story-behind-signature-tzatziki': {

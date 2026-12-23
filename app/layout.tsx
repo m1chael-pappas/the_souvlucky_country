@@ -9,11 +9,11 @@ import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import HolidayHoursModal from '@/components/ui/HolidayHoursModal';
 import {
-  ADDRESS,
   EMAIL,
   HOLIDAY_HOURS,
   OPENING_HOURS,
   PHONE,
+  POSTAL_ADDRESS,
   SITE_URL,
   upcomingHolidayDates,
   weekdayOf,
@@ -118,14 +118,7 @@ const structuredData = {
     `${SITE_URL}/about_01.png`,
   ],
   logo: `${SITE_URL}/Logo1.png`,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: ADDRESS.street,
-    addressLocality: ADDRESS.suburb,
-    addressRegion: ADDRESS.state,
-    postalCode: ADDRESS.postcode,
-    addressCountry: "AU",
-  },
+  address: POSTAL_ADDRESS,
   geo: {
     "@type": "GeoCoordinates",
     latitude: -33.811808045110325,

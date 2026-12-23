@@ -111,7 +111,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
             Come and taste it for yourself
           </h2>
           <p className="text-story mb-8 max-w-xl mx-auto">
-            The dishes in this story are on the table at The Souvlucky Country,
+            The dishes in this story are on the table at The Souvlucky Country,{" "}
             {ADDRESS.street}, {ADDRESS.suburb}. Book on{" "}
             <a
               href={PHONE.href}

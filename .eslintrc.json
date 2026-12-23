@@ -4,15 +4,15 @@
     "no-restricted-syntax": [
       "error",
       {
-        "selector": "Literal[value=/9891 ?4174|98914174|souvlucky62@gmail|316 Church St/]",
+        "selector": "Literal[value=/9891[\\s\\u00a0-]?4174|souvlucky62@gmail|316 Church St/i]",
         "message": "Use PHONE, EMAIL or ADDRESS from lib/site.ts."
       },
       {
-        "selector": "TemplateElement[value.raw=/9891 ?4174|98914174|souvlucky62@gmail|316 Church St/]",
+        "selector": "TemplateElement[value.raw=/9891[\\s\\u00a0-]?4174|souvlucky62@gmail|316 Church St/i]",
         "message": "Use PHONE, EMAIL or ADDRESS from lib/site.ts."
       },
       {
-        "selector": "JSXText[value=/9891 ?4174|98914174|souvlucky62@gmail|316 Church St/]",
+        "selector": "JSXText[value=/9891[\\s\\u00a0-]?4174|souvlucky62@gmail|316 Church St/i]",
         "message": "Use PHONE, EMAIL or ADDRESS from lib/site.ts."
       }
     ]

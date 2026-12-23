@@ -39,6 +39,16 @@ export const ADDRESS = {
   locality: `${SUBURB} ${STATE} ${POSTCODE}`,
 } as const;
 
+/** `ADDRESS` as a schema.org `PostalAddress`. */
+export const POSTAL_ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: ADDRESS.street,
+  addressLocality: ADDRESS.suburb,
+  addressRegion: ADDRESS.state,
+  postalCode: ADDRESS.postcode,
+  addressCountry: "AU",
+} as const;
+
 export type Weekday =
   | "Monday"
   | "Tuesday"
