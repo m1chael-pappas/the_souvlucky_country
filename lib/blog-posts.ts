@@ -1,3 +1,5 @@
+import { formatSessions, sessionsOn } from '@/lib/site';
+
 // Blog post content. Lives outside the route file because Next.js only
 // permits its own known exports from a page module, and the sitemap needs
 // to read this list so a new post is never omitted.
@@ -26,7 +28,7 @@ export const blogPosts = {
       </ul>
 
       <h2>When you want to sit down</h2>
-      <p>By late afternoon most people have had enough of standing. We are at 316 Church St, about a fifteen minute walk, open until 10pm on weeknights and 11pm on weekends.</p>
+      <p>By late afternoon most people have had enough of standing. We are at 316 Church St, about a fifteen minute walk, and we stay open into the evening.</p>
       <p>If you are coming after the festival with a group, call us on (02) 9891 4174 so we can hold you a proper table. It is a busy day on Church St and walking in with eight people is optimistic.</p>
       <p><em>Festival dates change year to year. Check letsgogreekfestival.com.au before you plan your day.</em></p>
 `
@@ -57,8 +59,8 @@ export const blogPosts = {
       <p>From 316 Church St it is a straight walk south down Church, across the river, and into the stadium precinct. Around eleven or twelve minutes at a normal pace, longer if the crowd is thick close to kickoff. Allow twenty on a big night.</p>
 
       <h2>After the game</h2>
-      <p>We are open until 10pm Monday to Friday and 11pm on weekends, so an early evening game usually means you can come back afterwards. If you have won, the Olympus Plate is the correct response. If you have lost, the dips and a long sit are the correct response.</p>
-      <p>Book online, or call (02) 9891 4174 for a group. On game nights, please book, do not walk in and hope.</p>
+      <p>We stay open into the evening, so an early evening game usually means you can come back afterwards. If you have won, the Olympus Plate is the correct response. If you have lost, the dips and a long sit are the correct response.</p>
+      <p>Call (02) 9891 4174 to book. On game nights, please book, do not walk in and hope.</p>
       <p><em>Check the official draw at parraeels.com.au for fixture times before you plan.</em></p>
 `
   },
@@ -81,14 +83,14 @@ export const blogPosts = {
       <ul>
         <li><strong>To share:</strong> tzatziki and taramosalata with pita, plus spanakopita or haloumi. These arrive quickly and give the table something to do.</li>
         <li><strong>Then:</strong> a Souvlaki Plate, a Gyros Plate, or the paidakia if you want the best thing on the grill. All come out at a sensible pace.</li>
-        <li><strong>Skip:</strong> a heavy dessert. Have coffee after the show instead, we are open until 10pm on weeknights and 11pm on weekends.</li>
+        <li><strong>Skip:</strong> a heavy dessert. Have coffee after the show instead, we stay open into the evening.</li>
       </ul>
 
       <h2>Getting to Riverside</h2>
       <p>From 316 Church St it is a short walk north along Church Street to Church Street Mall and across to the theatre on Market Street. Under ten minutes at a gentle pace. It is one of the easier pre-theatre walks in Sydney, entirely flat and entirely lit.</p>
 
       <h2>For a group booking</h2>
-      <p>Theatre parties are usually four to eight people who all need to leave at the same time. That is exactly the sort of booking worth phoning about rather than doing online. Call (02) 9891 4174, tell us the curtain time and the numbers, and we will handle the rest.</p>
+      <p>Theatre parties are usually four to eight people who all need to leave at the same time. That is exactly the sort of booking worth a phone call. Call (02) 9891 4174, tell us the curtain time and the numbers, and we will handle the rest.</p>
 `
   },
   'vegetarian-greek-food-parramatta': {
@@ -130,7 +132,7 @@ export const blogPosts = {
       <p>We keep gluten free pita bread, so the pita dishes can be adapted. Our chicken and lamb are halal-sourced through our butcher, though pork is on the menu and cooked in the same kitchen, so we do not describe ourselves as a halal venue. If any of that matters to your table, tell us when you book and we will give you a straight answer rather than a hopeful one.</p>
 
       <h2>Come and test it</h2>
-      <p>316 Church St, Parramatta. Open Monday to Friday 12pm to 10pm, Saturday and Sunday 12pm to 11pm. Book a table online, or call (02) 9891 4174.</p>
+      <p>316 Church St, Parramatta. Our opening hours are at the bottom of this page. Call (02) 9891 4174 to book a table.</p>
 `
   },
   'greek-food-for-groups-what-to-order': {
@@ -178,7 +180,7 @@ export const blogPosts = {
       <p>Tell us at booking, not on the night. Vegetarians are well covered — there is a Vegetarian Plate, a mushroom moussaka, vegetarian pitas, all five dips and the salads. We keep gluten free pita. Our chicken and lamb are halal-sourced through our butcher, though we serve pork in the same kitchen, so we will not call ourselves a halal venue. Ask us and we will tell you exactly what we are doing.</p>
 
       <h2>Booking</h2>
-      <p>316 Church St, Parramatta. Monday to Friday 12pm to 10pm, Saturday and Sunday 12pm to 11pm. For anything above six people, call (02) 9891 4174 rather than booking online.</p>
+      <p>316 Church St, Parramatta. Our opening hours are at the bottom of this page. For anything above six people, call (02) 9891 4174 to book.</p>
 `
   },
   'birthday-dinner-parramatta-greek': {
@@ -217,7 +219,7 @@ export const blogPosts = {
       </ul>
 
       <h2>Book the table</h2>
-      <p>316 Church St, Parramatta. Monday to Friday 12pm to 10pm, Saturday and Sunday 12pm to 11pm. For a birthday group, call (02) 9891 4174 so we can put you somewhere you can all hear each other.</p>
+      <p>316 Church St, Parramatta. Our opening hours are at the bottom of this page. For a birthday group, call (02) 9891 4174 so we can put you somewhere you can all hear each other.</p>
 `
   },
   'christmas-party-venue-parramatta': {
@@ -264,7 +266,7 @@ export const blogPosts = {
       </ul>
 
       <h2>Book it now, not in November</h2>
-      <p>We are at 316 Church St, Parramatta, open Monday to Friday from 12pm to 10pm and Saturday and Sunday from 12pm to 11pm.</p>
+      <p>We are at 316 Church St, Parramatta. Our opening hours are at the bottom of this page.</p>
       <p>Call us on (02) 9891 4174 to book. Large tables need a conversation, and we would rather work out what your group actually needs than have you guess from a menu.</p>
 `
   },
@@ -292,7 +294,7 @@ export const blogPosts = {
 
       <h2>Book early, Sunday fills up</h2>
       <p>Father's Day is one of the busiest Sundays of the year in Parramatta, and we are a small family restaurant, not a function centre. The tables that suit a big family group are the first to go.</p>
-      <p>We are at 316 Church St, Parramatta, open Sunday from 12pm to 11pm. Call us on (02) 9891 4174 to book, and tell us if you are bringing a larger group so we can put you somewhere you can all hear each other.</p>
+      <p>We are at 316 Church St, Parramatta, open Sunday ${formatSessions(sessionsOn("Sunday"))}. Call us on (02) 9891 4174 to book, and tell us if you are bringing a larger group so we can put you somewhere you can all hear each other.</p>
 `
   },
   'story-behind-signature-tzatziki': {

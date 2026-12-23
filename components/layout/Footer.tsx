@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { PHONE } from '@/lib/site';
+import { formatDays, formatSessions, OPENING_HOURS, PHONE } from '@/lib/site';
 
 import {
   MapPin,
@@ -70,14 +70,14 @@ const Footer = () => {
               <p className="font-light text-lg">Parramatta NSW 2150</p>
             </div>
 
-            <div className="space-y-1">
-              <p className="font-light text-lg">
-                Monday - Friday 12:00PM - 10:00PM
-              </p>
-              <p className="font-light text-lg">
-                Saturday - Sunday 12:00PM - 11:00PM
-              </p>
-            </div>
+            <dl className="space-y-3">
+              {OPENING_HOURS.map(({ days, sessions }) => (
+                <div key={days.join()}>
+                  <dt className="font-medium text-lg">{formatDays(days)}</dt>
+                  <dd className="font-light text-lg">{formatSessions(sessions)}</dd>
+                </div>
+              ))}
+            </dl>
 
             <div className="space-y-1">
               <p className="font-light text-lg">
