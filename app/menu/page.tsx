@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import MenuClient from '@/components/menu/MenuClient';
 import menuData from '@/data/menu.json';
-import { PHONE, POSTAL_ADDRESS, SITE_URL } from '@/lib/site';
+import { ADDRESS, PHONE, POSTAL_ADDRESS, SITE_URL } from '@/lib/site';
 
 // Generate dynamic menu descriptions for SEO
 function generateMenuDescription() {
@@ -140,8 +140,8 @@ export const metadata: Metadata = {
   
   other: {
     'restaurant:section': 'menu',
-    'business:contact_data:locality': 'Parramatta',
-    'business:contact_data:region': 'NSW',
+    'business:contact_data:locality': ADDRESS.suburb,
+    'business:contact_data:region': ADDRESS.state,
     'business:contact_data:country_name': 'Australia',
   }
 };
